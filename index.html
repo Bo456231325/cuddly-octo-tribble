@@ -291,6 +291,133 @@ a{color:inherit}
 .stereo-note{font-size:9.5px;line-height:1.95;color:var(--muted-2);letter-spacing:.03em;border-top:1px solid var(--line);padding-top:11px}
 .stereo-extra{font-size:10.5px;line-height:1.85;color:#9fb2cf;letter-spacing:.03em;border-left:2px solid rgba(242,192,120,.55);padding-left:10px}
 
+/* ---------------- 导读 / 对称型索引 / 归属表 ---------------- */
+.guide-btn{
+  display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:8px;flex:0 0 auto;
+  border:1px solid rgba(227,177,116,.28);background:rgba(227,177,116,.08);
+  color:var(--accent);font-size:11px;letter-spacing:.1em;transition:.16s;
+}
+.guide-btn:hover{background:rgba(227,177,116,.16);border-color:rgba(227,177,116,.5)}
+.guide-btn svg{width:14px;height:14px;flex:0 0 auto}
+.guide-layer{position:fixed;inset:0;z-index:50;display:none}
+.guide-layer.open{display:block}
+.guide-mask{position:absolute;inset:0;background:rgba(4,7,13,.7);backdrop-filter:blur(8px)}
+.guide-box{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(940px,calc(100% - 44px));height:min(780px,calc(100% - 44px));
+  display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(165deg,rgba(21,27,42,.985),rgba(11,15,25,.99));
+  border:1px solid rgba(255,255,255,.12);border-radius:16px;
+  box-shadow:0 30px 90px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.05);
+  animation:stereoIn .2s cubic-bezier(.2,.7,.2,1);
+}
+.guide-head{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.guide-tabs{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.guide-tabs::-webkit-scrollbar{display:none}
+.guide-tabs button{
+  height:31px;padding:0 14px;border-radius:8px;white-space:nowrap;
+  font-size:12px;letter-spacing:.08em;color:var(--muted);transition:.16s;
+}
+.guide-tabs button:hover{color:#fff;background:rgba(255,255,255,.05)}
+.guide-tabs button.on{color:var(--accent);background:rgba(227,177,116,.13);box-shadow:inset 0 0 0 1px rgba(227,177,116,.28)}
+.guide-close{
+  flex:0 0 auto;width:30px;height:30px;margin-left:auto;border-radius:8px;
+  border:1px solid var(--line);color:var(--muted);font-size:18px;line-height:1;
+  display:flex;align-items:center;justify-content:center;transition:.16s;
+}
+.guide-close:hover{color:#fff;background:rgba(255,255,255,.06);border-color:var(--line-2)}
+.guide-body{flex:1;min-height:0;overflow-y:auto;padding:22px 26px 34px}
+.guide-pane{display:none;animation:cardIn .24s cubic-bezier(.2,.7,.2,1)}
+.guide-pane.on{display:block}
+
+/* 读图前正文 */
+.gp{max-width:800px;font-size:13px;line-height:1.92;color:#b7bfd0;letter-spacing:.02em}
+.gp h3{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.1em;color:#eef3fb;margin:26px 0 9px}
+.gp h3:first-child{margin-top:0}
+.gp h4{font-size:13.5px;font-weight:600;color:#dfe5f0;margin:18px 0 6px;letter-spacing:.04em}
+.gp p{margin:9px 0}
+.gp b{color:#e8edf6;font-weight:600}
+.gp ul{margin:8px 0 8px 20px}
+.gp li{margin:5px 0}
+.gp .formula{
+  display:inline-block;margin:6px 0;padding:6px 16px;border-radius:8px;
+  font-family:var(--serif);font-size:17px;letter-spacing:.08em;color:#f2f6fd;
+  background:rgba(255,255,255,.05);border:1px solid var(--line-2);
+}
+.gp .eg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0 14px}
+.gp .eg div{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:rgba(255,255,255,.022);font-size:12.5px;line-height:1.7;color:#cdd4e1}
+.gp .eg div span{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--muted-2);margin-bottom:3px}
+.gp .callout{
+  margin:14px 0;padding:10px 15px;border-left:2px solid rgba(227,177,116,.55);
+  border-radius:0 9px 9px 0;background:rgba(227,177,116,.06);
+  font-size:12px;line-height:1.88;color:#c9c5b8;
+}
+.gp .callout b{color:#e7dccc}
+.gp .mini{font-size:11px;color:var(--muted-2);line-height:1.8}
+
+/* 对称型索引 */
+.cc-sec{margin-bottom:20px}
+.cc-sec-h{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;color:var(--muted);margin:0 0 9px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.cc-sec-h em{font-style:normal;font-size:9.5px;letter-spacing:.1em;color:var(--muted-2);margin-left:auto}
+.class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(246px,1fr));gap:9px}
+.class-card{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.022);padding:10px 12px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.class-card .cc-top{display:flex;align-items:baseline;gap:8px;min-width:0}
+.class-card .cc-hm{font-family:var(--serif);font-size:17px;color:#eef3fb;letter-spacing:.04em;white-space:nowrap}
+.class-card .cc-sch{font-size:11px;color:var(--muted);white-space:nowrap}
+.class-card .cc-sys{margin-left:auto;font-size:9px;letter-spacing:.1em;color:var(--muted-2);white-space:nowrap}
+.class-card .cc-rep{font-size:10.5px;color:var(--muted);letter-spacing:.03em;line-height:1.6}
+.class-card .cc-rep b{color:var(--accent);font-weight:500}
+.class-card .cc-chips{display:flex;flex-wrap:wrap;gap:5px}
+.cc-chip{font-size:10.5px;padding:2px 8px;border-radius:5px;border:1px solid var(--line-2);color:#c3cbd9;transition:.14s;letter-spacing:.02em}
+.cc-chip:hover{color:#fff;border-color:rgba(227,177,116,.55);background:rgba(227,177,116,.12)}
+.cc-empty{font-size:10px;color:var(--muted-2);letter-spacing:.04em}
+.class-card.miss{opacity:.7;border-style:dashed}
+.class-card.miss .cc-rep b{color:var(--muted)}
+
+/* 单形归属表 */
+.ft-note{font-size:11px;line-height:1.85;color:var(--muted-2);margin:0 0 12px;max-width:820px}
+.ft-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.form-table{border-collapse:collapse;width:100%;min-width:660px;font-size:11.5px}
+.form-table th{
+  position:sticky;top:0;z-index:1;text-align:left;white-space:nowrap;
+  padding:9px 11px;background:#151b2a;border-bottom:1px solid var(--line-2);
+  font-weight:500;font-size:9.5px;letter-spacing:.14em;color:var(--muted);
+}
+.form-table td{padding:7px 11px;border-bottom:1px solid var(--line);color:#c3cbd9;white-space:nowrap}
+.form-table tbody tr{cursor:pointer;transition:background .14s}
+.form-table tbody tr:hover td{background:rgba(255,255,255,.04)}
+.form-table tbody tr:last-child td{border-bottom:none}
+.form-table .ft-no{font-family:var(--serif);color:var(--muted-2);font-variant-numeric:tabular-nums}
+.form-table .ft-name{color:#e6ebf5}
+.form-table .ft-role{color:var(--muted-2);font-size:10px;letter-spacing:.06em}
+.form-table .ft-role.rep{color:var(--accent)}
+
+/* 教材对照 */
+.cmp-sum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.cmp-sum div{
+  font-size:11px;line-height:1.7;color:#c3cbd9;letter-spacing:.02em;
+  border:1px solid var(--line);border-radius:8px;padding:5px 11px;background:rgba(255,255,255,.022);
+}
+.cmp-sum b{color:var(--accent);font-weight:600}
+.cmp-table{min-width:520px}
+.cmp-group td{
+  background:rgba(255,255,255,.03);padding:8px 11px;
+  font-size:9.5px;letter-spacing:.16em;color:var(--muted);
+}
+.cmp-group td em{font-style:normal;margin-left:9px;color:var(--muted-2);letter-spacing:.06em}
+.form-table td.cmp-chips{white-space:normal;min-width:190px}
+.cmp-cell{display:flex;flex-wrap:wrap;gap:5px}
+.cmp-chip{
+  font-size:10.5px;padding:2px 8px;border-radius:5px;border:1px solid var(--line-2);
+  background:none;color:#c3cbd9;transition:.14s;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+}
+.cmp-chip:hover{color:#fff;border-color:rgba(227,177,116,.55);background:rgba(227,177,116,.12)}
+.cmp-none{font-size:10.5px;color:var(--muted-2);letter-spacing:.04em}
+.cmp-st{font-size:9.5px;letter-spacing:.08em;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.cmp-st.ok{color:#9fb9a6;background:rgba(120,180,140,.1);box-shadow:inset 0 0 0 1px rgba(120,180,140,.22)}
+.cmp-st.split{color:var(--accent);background:rgba(227,177,116,.1);box-shadow:inset 0 0 0 1px rgba(227,177,116,.3)}
+.cmp-st.miss{color:#c78d8d;background:rgba(200,110,110,.09);box-shadow:inset 0 0 0 1px rgba(200,110,110,.24)}
+
 /* fade animation */
 @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .card.swap .card-body{animation:cardIn .34s cubic-bezier(.2,.7,.2,1)}
@@ -361,6 +488,18 @@ a{color:inherit}
   .stereo-chip{font-size:9.5px;gap:6px}
   .stereo-chip svg{width:16px;height:16px}
   .stereo-note{font-size:8.5px;line-height:1.8;text-align:center}
+  .guide-btn{width:32px;height:32px;padding:0;justify-content:center}
+  .guide-btn span{display:none}
+  .guide-box{width:calc(100% - 16px);height:calc(100% - 16px);border-radius:14px}
+  .guide-head{padding:9px 10px}
+  .guide-tabs button{height:29px;padding:0 11px;font-size:11px}
+  .guide-close{width:28px;height:28px}
+  .guide-body{padding:16px 14px 26px}
+  .gp{font-size:12.5px}
+  .gp h3{font-size:16px;margin-top:22px}
+  .gp .eg{grid-template-columns:1fr}
+  .class-grid{grid-template-columns:1fr}
+  .form-table{min-width:600px}
 }
 @media (max-height:620px){
   .hud .no{font-size:38px}
@@ -387,6 +526,14 @@ a{color:inherit}
       </div>
     </div>
     <div class="top-right">
+      <button class="guide-btn" id="btnGuide" aria-haspopup="dialog" title="读图前 · 对称型索引 · 单形归属表">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z"/>
+          <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H19" opacity=".55"/>
+          <path d="M8.5 7.5h6M8.5 11h6" opacity=".45"/>
+        </svg>
+        <span>导读</span>
+      </button>
       <div class="legend">
         <span><i class="dot-low"></i>低级晶族</span>
         <span><i class="dot-mid"></i>中级晶族</span>
@@ -450,13 +597,6 @@ a{color:inherit}
             <button data-m="0" class="on">左形</button>
             <button data-m="1">右形</button>
           </div>
-          <div class="chiral" id="varCtrl">
-            <span class="lab">所在晶类</span>
-            <button data-v="-1" class="on">1̄</button>
-            <button data-v="2">2</button>
-            <button data-v="m">m</button>
-            <button data-v="2/m">2/m</button>
-          </div>
           <p class="desc" id="desc"></p>
           <div class="mini-row" id="miniRow"></div>
         </div>
@@ -491,8 +631,92 @@ a{color:inherit}
       <div class="stereo-side">
         <div class="stereo-legend" id="stereoLegend"></div>
         <p class="stereo-extra" id="stereoExtra"></p>
-        <p class="stereo-note">上半球极射投影：c 轴垂直纸面向外，a 轴向右、b 轴向上。晶面极点用空心圈表示上半球的面（极点落在基圆上的水平晶面也画圈），用叉表示下半球的面；上下两个面投影到同一点时，圈与叉叠在一起。竖直轴的极点在圆心，水平轴两端落在基圆上；对称面投影为大圆弧，基圆即水平面。</p>
+        <p class="stereo-note">上半球极射投影：c 轴垂直纸面向外，a 轴向右、b 轴向上。晶面极点用空心圈表示上半球的面（极点落在基圆上的水平晶面也画圈），用叉表示下半球的面；上下两个面投影到同一点时圈与叉叠在一起，该点另有竖直轴符号时只画外圈。竖直轴的极点在圆心，水平轴两端落在基圆上；二次轴不画（椭圆长轴的取向没有统一规定）。对称面投影为半段大圆弧，与纸面平行的对称面则与基圆重合（基圆加粗）。</p>
       </div>
+    </div>
+  </div>
+</div>
+<div class="guide-layer" id="guideLayer" aria-hidden="true">
+  <div class="guide-mask" id="guideMask"></div>
+  <div class="guide-box" role="dialog" aria-modal="true" aria-label="读图前与分类索引">
+    <div class="guide-head">
+      <div class="guide-tabs" id="guideTabs">
+        <button data-tab="intro" class="on">读图前</button>
+        <button data-tab="classes">对称型索引</button>
+        <button data-tab="forms">单形归属表</button>
+        <button data-tab="compare">教材对照</button>
+      </div>
+      <button class="guide-close" id="guideClose" aria-label="关闭">×</button>
+    </div>
+    <div class="guide-body" id="guideBody">
+      <section class="guide-pane on" id="paneIntro">
+        <div class="gp">
+          <h3>一、多面体与欧拉公式</h3>
+          <p>每个单形都由若干<b>平面晶面</b>围成。对一个封闭的凸多面体，设顶点数为 V、棱数为 E、面数为 F，恒有</p>
+          <div class="formula">V − E + F = 2</div>
+          <p>这就是<b>欧拉公式</b>。它只和“怎么围起来”有关，与大小、形状、角度无关。图鉴每个条目的卡片底部都写着 V · E · F，可以直接核对：</p>
+          <div class="eg">
+            <div><span>立方体</span>8 − 12 + 6 = 2</div>
+            <div><span>八面体</span>6 − 12 + 8 = 2</div>
+            <div><span>四面体</span>4 − 6 + 4 = 2</div>
+            <div><span>菱形十二面体</span>14 − 24 + 12 = 2</div>
+            <div><span>六八面体</span>26 − 72 + 48 = 2</div>
+          </div>
+          <div class="callout">
+            <b>两个容易混的点。</b><br>
+            ① <b>开放形不能直接套。</b>单面、平行双面、轴双面、反映双面、各种柱和锥都没有封口，边界是一圈棱而不是封闭曲面。要先把开口补成一个（或两个）面，变成封闭多面体，再用公式。这类条目的 V、E、F 不满足 V − E + F = 2，是正常的。<br>
+            ② <b>晶面数 ≠ 渲染三角面数。</b>卡片上的 F 是结晶学晶面数，一个平面算一个面；三维渲染时每个多边形还会被拆成若干三角形，屏幕上看到的三角面要多得多。
+          </div>
+          <p class="mini">进阶：曲面带 b 条边界、亏格为 g 时，公式推广为 V − E + F = 2 − 2g − b。晶体单形都是球面拓扑（g = 0），封闭时 b = 0，就回到 V − E + F = 2。</p>
+
+          <h3>二、三层分类：对称型 · 结晶单形 · 几何单形</h3>
+          <p>同一个多面体，可以从三个层次去看：</p>
+          <ul>
+            <li><b>对称型（32 种）</b>：晶体外部可能具有的全部对称要素组合，分属 7 个晶系。</li>
+            <li><b>结晶单形（146 种）</b>：一个单形，连同它在某个对称型中的取向。形状相同、但相对对称要素的位置不同，就是不同的结晶单形。</li>
+            <li><b>几何单形（通常说 47 种）</b>：只看形状本身，不管它属于哪个对称型。</li>
+          </ul>
+          <p>三者是<b>多对多</b>的关系：一个对称型里有多个结晶单形，同一个几何形状又可能出现在多个对称型里。本图鉴不逐一罗列 146 种，而是把收录的 47 个模型逐个标明归属；完整的 146 种清单以教材的“对称型—单形”表为准。</p>
+          <div class="eg">
+            <div><span>立方体</span>1 个几何单形；{100} 在 T、Tₕ、O、Td、Oₕ 五个等轴晶类里各算一个结晶单形，共 5 个</div>
+            <div><span>平行双面</span>两片平行晶面可以由对称中心、二次轴或对称面联系，对称环境不同就是不同结晶单形，形状仍是同一个</div>
+          </div>
+
+          <h4>“几何单形是该族里对称要素最多的结晶单形”怎么理解？</h4>
+          <p>这不是定义，而是<b>选代表</b>的惯例。同一个几何形状出现在多个对称型里时，教材画图通常取对称要素最多、位置最“正”的那一个作代表，因为最容易看清形状。比如平行双面画在 mmm 或 6/mmm 里，比画在只有对称中心的三斜晶类里更规整。</p>
+          <p>所以“最复杂、最对称”说的是<b>对称要素的多少</b>，不是晶面数的多少。卡片里“形体几何对称”一行标的就是这个多面体<b>外形本身</b>的对称性，它可以高于它所在晶类的对称型。</p>
+
+          <h3>三、本图鉴收录了什么</h3>
+          <ul>
+            <li>目录按“晶族 → 晶系 → 单形族”排列，共 <b>47 个可旋转的三维模型</b>。</li>
+            <li>这 47 个 = <b>31 个晶类代表</b>（每个晶类挑一个最有代表性的单形）+ <b>16 个常用单形</b>（柱类等）。</li>
+            <li>它与教科书常说的“47 种几何单形”<b>不是同一套计数</b>。按李胜荣主编《结晶学与矿物学》表 6-6，教材的 47 种里本图鉴收录了 46 种，<b>缺四方四面体</b>；教材把轴双面、反映双面合称一种“双面”，本图鉴分成两个模型。一缺一多，模型总数仍是 47。逐条对照见“教材对照”。</li>
+            <li>32 个对称型里，本图鉴目前覆盖 31 个，<b>缺 S₄（4̄）</b>一类；表 4-5 给这一类的代表单形正是四方四面体，尚未收录。所以页眉写“31 个晶类代表”。</li>
+          </ul>
+          <div class="callout">
+            目录按外形归类：三方双锥（6̄）和复三方双锥（6̄m2）列在三方晶系；按结晶学（表 4-5），它们属于六方晶系。以“对称型索引”和“单形归属表”里的晶类符号为准。<br>
+            来源：李胜荣主编《结晶学与矿物学》，地质出版社，表 4-5（32 对称型与代表单形）、表 6-6（47 种几何单形在各晶系中的分布）。
+          </div>
+        </div>
+      </section>
+      <section class="guide-pane" id="paneClasses">
+        <p class="ft-note">按 32 个对称型（点群）分组，晶系归属依教材表 4-5。卡片给出国际符号、申弗利斯符号和所属晶系，以及本图鉴中属于该类的单形——点击可直接跳转。标“代表”的是该类在教材中的代表单形；S₄（4̄）的代表形四方四面体本图鉴尚未收录。</p>
+        <div id="classGrid"></div>
+      </section>
+      <section class="guide-pane" id="paneForms">
+        <p class="ft-note">本表列出图鉴全部 47 个模型的归属：所在晶系、晶类（国际符号 · LPC 习惯符号），以及多面体<b>外形自身</b>的几何对称。外形对称可以高于所属晶类的对称型，例如斜方柱的外形具有 mmm 的对称。点击任意一行可跳到对应模型。</p>
+        <div class="ft-wrap" id="formTableWrap"></div>
+      </section>
+      <section class="guide-pane" id="paneCompare">
+        <p class="ft-note">按李胜荣主编《结晶学与矿物学》表 6-6 的 47 种几何单形逐条对照。教材有、本图鉴没建的标“未收录”；教材合称一种、本图鉴拆成两个模型的标“拆为两个”。点击编号可跳到对应模型。</p>
+        <div class="cmp-sum">
+          <div>教材 <b>47</b> 种</div>
+          <div>图鉴覆盖其中 <b>46</b> 种</div>
+          <div>未收录 <b>1</b> 种：四方四面体（S₄ / 4̄ 类代表）</div>
+          <div>“双面”拆为 <b>2</b> 个模型</div>
+        </div>
+        <div class="ft-wrap" id="compareWrap"></div>
+      </section>
     </div>
   </div>
 </div>
@@ -1871,13 +2095,13 @@ const DATA = [
   /* ---------------- 低级晶族 ---------------- */
   { id: 1, cat: '低级晶族', sys: '三斜晶系', name: '单面', habit: 'L¹', intl: '1', point: 'C₁',
     ex: '—', axis: '无对称要素', shape: 'pedion', faces: '1',
-    desc: '只有一个晶面，除一次轴外无任何对称要素。属于开放形，不能单独封闭空间。晶面符号写作 {hkl}；柱状晶体的顶面常为 {001}。' },
+    desc: '只有一个晶面，除一次轴外无任何对称要素。属于开放形，不能单独封闭空间。晶面符号写作 {hkl}；柱状晶体的顶面常为 {001}（六方晶系写作 {0001}）。' },
   { id: 2, cat: '低级晶族', sys: '三斜晶系', name: '平行双面', habit: 'C', intl: '1̄', point: 'Cᵢ',
-    ex: '斜长石的 {010} 板面', axis: '仅对称中心 C', shape: 'pinacoid', faces: '2',
-    desc: '由两个互相平行的相等晶面组成，是开放形。它本身只是一个几何形态，具体矿物随所处晶类而变：1̄ 类里可以只有对称中心（斜长石的 {010} 板面），2、m、2/m 类里分别由二次轴或对称面把两个面联系起来（石膏的 {010} 板面属 2/m 类）；到了中级晶族，同样的平行双面就出现在柱体的顶、底面（绿柱石六方柱的 {0001}）。单个面的符号写作 {hkl}；柱体的顶、底面则常为 {001}。' },
+    ex: '斜长石 {010} · 绿柱石 {0001}', axis: '仅对称中心 C', shape: 'pinacoid', faces: '2',
+    desc: '由两个互相平行的相等晶面组成，是开放形。它本身只确定晶面法线的方向，两个面之间由哪种对称要素相联系，要看所在晶体的对称环境——对称中心、二次轴、对称面都可能。图中按最一般的情形只画对称中心。实例：斜长石的 {010} 板面、石膏的 {010} 板面。绿柱石柱体的顶、底面 {0001} 是它在 6/mmm 中的高对称情形：L⁶ 垂直于晶面，水平对称面夹在两片晶面之间。' },
   { id: 3, cat: '低级晶族', sys: '单斜晶系', name: '轴双面', habit: 'L²', intl: '2', point: 'C₂',
     ex: '—', axis: '竖直方向为 b 轴（L²）', shape: 'sphenoid', faces: '2',
-    desc: '两个晶面沿一条棱相交，绕该棱中点的二次轴旋转 180° 后二者重合（不是镜像关系）。开放形。' },
+    desc: '两个晶面沿一条棱相交，二次轴垂直于该棱并通过棱的中点，绕轴旋转 180° 后两个晶面重合（不是镜像关系）。开放形。' },
   { id: 4, cat: '低级晶族', sys: '单斜晶系', name: '反映双面', habit: 'P', intl: 'm', point: 'Cₛ',
     ex: '斜晶石', axis: '竖直方向为 b 轴', shape: 'dome', faces: '2',
     desc: '两个晶面沿一条棱相交，交棱位于对称面内，两个晶面互为镜像。开放形。' },
@@ -1887,7 +2111,7 @@ const DATA = [
 
   { id: 6, cat: '低级晶族', sys: '斜方晶系', name: '斜方四面体', habit: '3L²', intl: '222', point: 'D₂',
     ex: '泻利盐', axis: '三条互相垂直的 L²（a、b、c）', shape: { g: '222', seed: [1, 0.95, 0.78] }, faces: '4',
-    desc: '四个全等的不等边三角形晶面，无对称中心；三条二次轴分别垂直平分三对对棱，每对对棱互相垂直。' },
+    desc: '四个全等的不等边三角形晶面，无对称中心；三条二次轴分别垂直平分三对对棱。' },
   { id: 7, cat: '低级晶族', sys: '斜方晶系', name: '斜方单锥', habit: 'L²2P', intl: 'mm2', point: 'C₂ᵥ',
     ex: '异极矿', axis: '竖直方向为 c 轴', shape: { g: 'mm2', seed: [1, 0.62, 0.42], open: true }, faces: '4',
     desc: '四个晶面会于锥顶，无对称中心；水平切面为菱形（对角线长不等，故与四方单锥的正方形切面不同）。开放形，无底面。' },
@@ -2030,7 +2254,7 @@ const DATA = [
    ========================================================== */
 const FORM_SYM = {
   1:  { s: '',        note: '开形，没有唯一的单形符号；具体晶面随所在晶类而定' },
-  2:  { s: '',        note: '开形，没有唯一的单形符号；柱体顶、底面常为 {001}' },
+  2:  { s: '',        note: '开形，没有唯一的单形符号' },
   3:  { s: '{0kl}' },
   4:  { s: '{0kl}' },
   5:  { s: '{hk0}' },
@@ -2133,10 +2357,13 @@ const SYM = {
   46: { g: '-43m',  txt: '3L⁴ᵢ4L³6P（Td）' },
   47: { g: 'm3m',   txt: '3L⁴4L³6L²9PC（Oₕ）' }
 };
+/* 平行双面的晶面法线取竖直的 c 轴：两片晶面上下相对，这是最常见的画法 */
 function buildSpecial(kind) {
   /* 面向默认相机的平面基：n 指向观察者（晶体 y 轴映射为世界 -z） */
-  const nP = norm([-0.62, -0.62, 0.48]);
-  const uH = norm(cross([0, 0, 1], nP));
+  const nP = kind === 'pinacoid' ? [0, 0, 1] : norm([-0.62, -0.62, 0.48]);
+  /* 法线竖直时 cross([0,0,1], nP) 退化为零向量，改以 a 轴作参考基 */
+  const ref = Math.abs(nP[2]) > 0.999 ? [1, 0, 0] : [0, 0, 1];
+  const uH = norm(cross(ref, nP));
   const vV = norm(cross(nP, uH));
   const quad = (c, hw, hh) => {
     const P = (a, b) => [
@@ -2323,21 +2550,6 @@ if (typeof module !== 'undefined') {
     '-43m': { 2: '4i' },
     '-42m': { z: '4i' }
   };
-  /* 平行双面：同一单形在不同晶类中对称要素不同，按取向切换
-     PIN_N 与 engine.js 中 buildSpecial('pinacoid') 的基准法线一致 */
-  const PIN_N = norm([-0.62, -0.62, 0.48]);
-  /* 平行双面在 2 类里要由二次轴把两个面互相转过去，轴必须落在晶面内（⊥ 法线） */
-  const PIN_U = norm([PIN_N[1], -PIN_N[0], 0]);
-  const PIN_VARIANTS = {
-    '-1':  { g: '-1',  intl: '1̄',  point: 'Cᵢ',  habit: 'C',    txt: 'C（Cᵢ）',
-             sys: '三斜晶系', ex: '斜长石的 {010} 板面' },
-    '2':   { g: '2',   intl: '2',   point: 'C₂',  habit: 'L²',   txt: 'L²（C₂）',
-             sys: '单斜晶系', ex: '—（2 类少见；教材多以石膏 {010} 代表，属 2/m 类）' },
-    'm':   { g: 'm',   intl: 'm',   point: 'Cₛ',  habit: 'P',    txt: 'P（Cₛ）',
-             sys: '单斜晶系', ex: '—（m 类少见；板状晶体的板面多为 2/m 类，如石膏 {010}）' },
-    '2/m': { g: '2/m', intl: '2/m', point: 'C₂ₕ', habit: 'L²PC', txt: 'L²PC（C₂ₕ）',
-             sys: '单斜晶系', ex: '石膏 {010}（板状晶体的板面）' }
-  };
   /* 定向坐标轴配色：X 红、Y 绿、Z 蓝、U 橙 */
   const ORIENT_COLOR = {
     X: { css: '#ff7b72', hex: 0xff7b72 },
@@ -2364,7 +2576,6 @@ if (typeof module !== 'undefined') {
   const exampleVal = document.getElementById('exampleVal');
   const miniRow = document.getElementById('miniRow');
   const chiralCtrl = document.getElementById('chiralCtrl');
-  const varCtrl = document.getElementById('varCtrl');
   const footNote = document.getElementById('footNote');
   const btnRotate = document.getElementById('btnRotate');
   const btnAxes = document.getElementById('btnAxes');
@@ -2384,6 +2595,56 @@ if (typeof module !== 'undefined') {
   const stereoSub = document.getElementById('stereoSub');
   const stereoExtra = document.getElementById('stereoExtra');
   const btnPoles = document.getElementById('btnPoles');
+  const btnGuide = document.getElementById('btnGuide');
+  const guideLayer = document.getElementById('guideLayer');
+  const guideMask = document.getElementById('guideMask');
+  const guideClose = document.getElementById('guideClose');
+  const guideTabs = document.getElementById('guideTabs');
+  const guideBody = document.getElementById('guideBody');
+  const paneIntro = document.getElementById('paneIntro');
+  const paneClasses = document.getElementById('paneClasses');
+  const paneForms = document.getElementById('paneForms');
+  const paneCompare = document.getElementById('paneCompare');
+  const classGrid = document.getElementById('classGrid');
+  const formTableWrap = document.getElementById('formTableWrap');
+  const compareWrap = document.getElementById('compareWrap');
+
+  /* 32 个对称型（点群）：hm 国际符号，sch 申弗利斯符号，sys 所属晶系
+     rep 为该类的代表单形；miss 表示本图鉴尚未收录该类 */
+  const CLASSES = [
+    { hm: '1',     sch: 'C₁',  sys: '三斜晶系', rep: '单面' },
+    { hm: '1̄',     sch: 'Cᵢ',  sys: '三斜晶系', rep: '平行双面' },
+    { hm: '2',     sch: 'C₂',  sys: '单斜晶系', rep: '轴双面' },
+    { hm: 'm',     sch: 'Cₛ',  sys: '单斜晶系', rep: '反映双面' },
+    { hm: '2/m',   sch: 'C₂ₕ', sys: '单斜晶系', rep: '斜方柱' },
+    { hm: '222',   sch: 'D₂',  sys: '斜方晶系', rep: '斜方四面体' },
+    { hm: 'mm2',   sch: 'C₂ᵥ', sys: '斜方晶系', rep: '斜方单锥' },
+    { hm: 'mmm',   sch: 'D₂ₕ', sys: '斜方晶系', rep: '斜方双锥' },
+    { hm: '4',     sch: 'C₄',  sys: '四方晶系', rep: '四方单锥' },
+    { hm: '4̄',     sch: 'S₄',  sys: '四方晶系', rep: '四方四面体', miss: true },
+    { hm: '4/m',   sch: 'C₄ₕ', sys: '四方晶系', rep: '四方双锥' },
+    { hm: '422',   sch: 'D₄',  sys: '四方晶系', rep: '四方偏方面体' },
+    { hm: '4mm',   sch: 'C₄ᵥ', sys: '四方晶系', rep: '复四方单锥' },
+    { hm: '4̄2m',   sch: 'D₂d', sys: '四方晶系', rep: '复四方偏三角面体' },
+    { hm: '4/mmm', sch: 'D₄ₕ', sys: '四方晶系', rep: '复四方双锥' },
+    { hm: '3',     sch: 'C₃',  sys: '三方晶系', rep: '三方单锥' },
+    { hm: '3̄',     sch: 'C₃ᵢ', sys: '三方晶系', rep: '菱面体' },
+    { hm: '32',    sch: 'D₃',  sys: '三方晶系', rep: '三方偏方面体' },
+    { hm: '3m',    sch: 'C₃ᵥ', sys: '三方晶系', rep: '复三方单锥' },
+    { hm: '3̄m',    sch: 'D₃d', sys: '三方晶系', rep: '复三方偏三角面体' },
+    { hm: '6',     sch: 'C₆',  sys: '六方晶系', rep: '六方单锥' },
+    { hm: '6̄',     sch: 'C₃ₕ', sys: '六方晶系', rep: '三方双锥' },
+    { hm: '6/m',   sch: 'C₆ₕ', sys: '六方晶系', rep: '六方双锥' },
+    { hm: '622',   sch: 'D₆',  sys: '六方晶系', rep: '六方偏方面体' },
+    { hm: '6mm',   sch: 'C₆ᵥ', sys: '六方晶系', rep: '复六方单锥' },
+    { hm: '6̄m2',   sch: 'D₃ₕ', sys: '六方晶系', rep: '复三方双锥' },
+    { hm: '6/mmm', sch: 'D₆ₕ', sys: '六方晶系', rep: '复六方双锥' },
+    { hm: '23',    sch: 'T',   sys: '等轴晶系', rep: '五角三四面体' },
+    { hm: 'm3̄',    sch: 'Tₕ',  sys: '等轴晶系', rep: '偏方复十二面体' },
+    { hm: '432',   sch: 'O',   sys: '等轴晶系', rep: '五角三八面体' },
+    { hm: '4̄3m',   sch: 'Td',  sys: '等轴晶系', rep: '六四面体' },
+    { hm: 'm3̄m',   sch: 'Oₕ',  sys: '等轴晶系', rep: '六八面体' }
+  ];
 
   /* ---------------- three.js ---------------- */
   let renderer, scene, camera, controls, root, axesGroup, planesGroup, centerGroup, orientGroup;
@@ -2391,7 +2652,6 @@ if (typeof module !== 'undefined') {
   let currentPoly = null;
   let currentInfo = null;
   let mirror = false;
-  let pinVariant = null;
   let axesOn = false;
   let planesOn = false;
   let centerOn = false;
@@ -2609,6 +2869,7 @@ if (typeof module !== 'undefined') {
       });
     }
 
+    /* 平行双面的法线始终竖直：晶面呈上下两片，这是它最常见的画法 */
     let poly = buildShape(src);
     const spin = (SPIN[it.sys] || 0) * DEG;
     const cs = Math.cos(spin), sn = Math.sin(spin);
@@ -2777,22 +3038,8 @@ if (typeof module !== 'undefined') {
     return new THREE.Vector3(v[0] * cs - v[1] * sn, v[2], -(v[0] * sn + v[1] * cs)).normalize();
   }
 
-  /* 平行双面按所选晶类给出对称要素；其余单形取 SYM 表中的形体几何对称 */
-  function pinVariantDef() {
-    return (current && current.id === 2 && pinVariant) ? PIN_VARIANTS[pinVariant] : null;
-  }
-
+  /* 单形的对称要素取 SYM 表中的值 */
   function symElements() {
-    const v = pinVariantDef();
-    if (v) {
-      return {
-        axes: pinVariant === '2' ? [{ dir: PIN_U, order: 2 }]
-            : (pinVariant === '2/m' ? [{ dir: PIN_N, order: 2 }] : []),
-        planes: (pinVariant === 'm' || pinVariant === '2/m') ? [PIN_N] : [],
-        inv: pinVariant === '-1' || pinVariant === '2/m',
-        relabel: {}
-      };
-    }
     const s = current && symOf(current);
     const g = s && G[s.g];
     if (!g) return { axes: [], planes: [], inv: false, relabel: {} };
@@ -3109,12 +3356,11 @@ if (typeof module !== 'undefined') {
 
   /* ---------------- 信息面板 ---------------- */
   function symText(it) {
-    const v = pinVariantDef();
-    return v ? v.txt : (it.axis || '—');
+    return it.axis || '—';
   }
 
   function actualSymText(it) {
-    if (it.id === 2) return '—（开形，随所在晶类而定）';
+    if (it.id === 2) return '—（开放形）';
     return (SYM[it.id] && SYM[it.id].txt) || it.axis || '—';
   }
 
@@ -3135,47 +3381,40 @@ if (typeof module !== 'undefined') {
     const open = isOpen(it);
     const chiral = !!it.chiral;
     const sc = symCounts(it);
-    const vd = pinVariantDef();
     const actual = actualSymText(it);
-    const habit = vd ? vd.habit : it.habit;
-    const intl = vd ? vd.intl : it.intl;
-    const point = vd ? vd.point : it.point;
-    const sysDisp = vd ? vd.sys : it.sys;
+    /* 平行双面横跨多个晶类，归到哪一类都会误导：档案里不写晶类，只写单形本身 */
+    const isPin = it.id === 2;
 
     eyebrow.textContent = '单形档案 · ' + pad(it.id);
     hudNo.textContent = pad(it.id);
     hudName.textContent = it.name;
-    let meta = '<span>' + sysDisp + '</span><span class="sep"></span><span>' + point +
-      '</span><span class="sep"></span><span><b>' + info.F + '</b> 个晶面</span>';
+    let meta = isPin ? '' :
+      '<span>' + it.sys + '</span><span class="sep"></span><span>' + it.point + '</span><span class="sep"></span>';
+    meta += '<span><b>' + info.F + '</b> 个晶面</span>';
     if (open) meta += '<span class="sep"></span><span>开放形</span>';
     if (chiral) meta += '<span class="sep"></span><span><b>' + (mirror ? '右形' : '左形') + '</b></span>';
     hudMeta.innerHTML = meta;
-    hudEn.textContent = (EN_NAME[it.id] || '') + ' · ' + (EN_SYS[sysDisp] || '');
+    hudEn.textContent = (EN_NAME[it.id] || '') + (isPin ? '' : ' · ' + (EN_SYS[it.sys] || ''));
 
-    let tags = '<span class="tag sys">' + sysDisp + '</span>';
+    let tags = isPin ? '' : '<span class="tag sys">' + it.sys + '</span>';
     if (open) tags += '<span class="tag open">开放形</span>';
     if (chiral) tags += '<span class="tag">' + (mirror ? '右形' : '左形') + '</span>';
     tagsEl.innerHTML = tags;
 
-    exampleVal.textContent = (vd && vd.ex) ? vd.ex : (it.ex || '—');
+    exampleVal.textContent = it.ex || '—';
 
     factsEl.innerHTML =
-      fact('晶类（国际符号 · LPC）', intl + ' · ' + habit, 'wide') +
+      (isPin ? '' : fact('晶类（国际符号 · LPC）', it.intl + ' · ' + it.habit, 'wide')) +
       fact('单形符号', formSymText(it), 'wide') +
       fact('形体几何对称', actual, 'wide') +
       fact('对称面 P', sc.p ? sc.p + ' 个' : '无') +
       fact('对称中心 C', sc.c ? '有' : '无');
 
     let d = it.desc;
-    const clsKey = GMAP[intl] || intl;
-    const shapeKey = vd ? vd.g : ((SYM[it.id] && SYM[it.id].g) || '');
+    const clsKey = GMAP[it.intl] || it.intl;
+    const shapeKey = (SYM[it.id] && SYM[it.id].g) || '';
     if (shapeKey && shapeKey !== clsKey) {
       d += '<br><br><span style="color:#7c869b">图中对称要素按多面体形体自身的几何对称绘制，可高于所属晶类的对称型。</span>';
-    }
-    if (vd) {
-      d += '<br><br><span style="color:#7c869b">四个晶类按钮切换的是同一个几何形态所处的对称环境：' +
-        '1̄ 属三斜晶系，2、m、2/m 属单斜晶系。图中多面体只表示两个平行面，不代表某个具体矿物；' +
-        '典型矿物随晶类而变（见上方）。</span>';
     }
     if (chiral) {
       d += '<br><br><span style="color:#7c869b">当前展示' + (mirror ? '右形' : '左形') +
@@ -3190,11 +3429,6 @@ if (typeof module !== 'undefined') {
     chiralCtrl.style.display = chiral ? 'flex' : 'none';
     chiralCtrl.querySelectorAll('button').forEach(b => {
       b.classList.toggle('on', (b.dataset.m === '1') === mirror);
-    });
-
-    varCtrl.style.display = it.id === 2 ? 'flex' : 'none';
-    varCtrl.querySelectorAll('button').forEach(b => {
-      b.classList.toggle('on', b.dataset.v === (pinVariant || '-1'));
     });
 
     if (isOpen(it)) footNote.textContent = '开放形 · 不封闭空间';
@@ -3363,16 +3597,18 @@ if (typeof module !== 'undefined') {
     });
     return Object.keys(map).map(k => map[k]);
   }
-  function poleGlyph(g) {
+  /* big：极点落在圆心、且圆心已画有对称轴符号——只画一圈外环，
+     不再叠叉，免得盖住 L² / L⁶ 的图形（上下重合由图例说明） */
+  function poleGlyph(g, big) {
     const x = +g.x.toFixed(1), y = +g.y.toFixed(1);
     const both = g.up && g.down;
     let s = '';
-    if (g.up) {
-      const r = both ? 7.0 : 5.7;
+    if (g.up || big) {
+      const r = big ? 16 : (both ? 7.0 : 5.7);
       s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="#0a0e17" stroke-width="4.4"/>' +
         '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="#f2c078" stroke-width="1.9"/>';
     }
-    if (g.down) {
+    if (g.down && !big) {
       const r = both ? 4.8 : 6.2;
       const d = 'M' + (x - r) + ' ' + (y - r) + 'L' + (x + r) + ' ' + (y + r) +
         'M' + (x + r) + ' ' + (y - r) + 'L' + (x - r) + ' ' + (y + r);
@@ -3425,6 +3661,8 @@ if (typeof module !== 'undefined') {
       const vert = Math.abs(dz) > 0.995;
       const horiz = Math.abs(dz) < 1e-4;
       const key = String((vert && relabel.z) ? relabel.z : (relabel[a.order] || a.order));
+      /* 二次轴在投影图上不画：椭圆长轴的取向没有统一规定，宁可不标 */
+      if (key === '2') return;
       counts[key] = (counts[key] || 0) + 1;
       if (vert) {
         hasVertAxis = true;
@@ -3440,8 +3678,9 @@ if (typeof module !== 'undefined') {
     });
 
     /* 对称中心 */
+    const centerPole = pGroups.some(g => Math.hypot(g.x - SC, g.y - SC) < 1);
     if (inv) {
-      if (!hasVertAxis) out.push('<circle cx="' + SC + '" cy="' + SC +
+      if (!hasVertAxis && !centerPole) out.push('<circle cx="' + SC + '" cy="' + SC +
         '" r="4.6" fill="none" stroke="#e8eefb" stroke-width="1.5"/>');
       out.push('<text x="' + (SC + 15) + '" y="' + (SC + 24) + '" fill="#cdd7e8" font-size="10"' +
         ' letter-spacing="1" paint-order="stroke" stroke="#0a0e17" stroke-width="3">C</text>');
@@ -3453,7 +3692,7 @@ if (typeof module !== 'undefined') {
     }
 
     /* 晶面极点：空心圈 = 上半球，叉 = 下半球；上下重合时圈内叠叉 */
-    pGroups.forEach(g => out.push(poleGlyph(g)));
+    pGroups.forEach(g => out.push(poleGlyph(g, hasVertAxis && Math.hypot(g.x - SC, g.y - SC) < 1)));
 
     /* 方位标记 */
     out.push('<text x="' + (SC + SR + 18) + '" y="' + (SC + 3.5) +
@@ -3483,7 +3722,7 @@ if (typeof module !== 'undefined') {
           ' stroke-width="1.4" stroke-linecap="round"/></svg>上下极点重合</span>');
       }
     }
-    ['6', '4', '4i', '3', '2'].forEach(k => {
+    ['6', '4', '4i', '3'].forEach(k => {
       if (!counts[k]) return;
       chips.push('<span class="stereo-chip"><svg viewBox="0 0 24 24">' +
         stereoMark(k, 12, 12) + '</svg>' + AX_LABEL[k] + ' ×' + counts[k] + '</span>');
@@ -3503,8 +3742,11 @@ if (typeof module !== 'undefined') {
     const actual = actualSymText(current);
     const fs = FORM_SYM[current.id];
     /* 对称要素来源：图中要素与「形体几何对称」一致，还是与「所属晶类」一致 */
+    const onlyL2 = axes.length > 0 && !planes.length && !inv &&
+      axes.every(a => a.order === 2 && !(relabel[a.order] && relabel[a.order] !== '2'));
     let src;
-    if (current.id === 2) src = '对称要素按上方所选晶类绘制';
+    if (current.id === 2) src = '对称要素只画对称中心';
+    else if (onlyL2) src = '该对称型只有二次轴，投影上不画';
     else {
       const clsKey = GMAP[current.intl] || current.intl;
       const shapeKey = (SYM[current.id] && SYM[current.id].g) || '';
@@ -3517,15 +3759,7 @@ if (typeof module !== 'undefined') {
     if (current.id === 1) {
       extra = '单面只有一个晶面：投影上就是一个极点，谈不上上下折叠，也没有可叠加的对称要素。';
     } else if (current.id === 2) {
-      extra = '两个极点互为对径、方向正好相差 180°，这就是平行双面的标志。';
-      if (pinVariant === '2') {
-        extra += 'L² 水平放置，轴的两端都落在基圆上，所以画成一对椭圆；图例里的 ×1 指一条轴。';
-      } else if (pinVariant === 'm') {
-        extra += '对称面是斜面，投影为一段从基圆一端到另一端的大圆弧（朝圆心一侧鼓出），不是直线。';
-      } else if (pinVariant === '2/m') {
-        extra += 'L² 沿晶面法线放置，极点与晶面极点重合，所以椭圆压在圈上；对称面的投影同样是一段大圆弧。';
-      }
-      extra += '切换上方四个晶类按钮，极点位置不变，变的只有把两个面联系起来的对称要素。';
+      extra = '两个晶面互相平行，法线方向相差 180°；投影时下半球的极点折到上半球，两个极点都重合在圆心（圈内叠叉），圆心另标对称中心 C。';
     } else if (isOpen(current)) {
       extra = '开放形：投影只表示晶面法线的方向，这类单形单独不能围成封闭多面体。';
     }
@@ -3553,6 +3787,198 @@ if (typeof module !== 'undefined') {
     btnStereo.setAttribute('aria-expanded', 'false');
   }
 
+  /* ---------------- 导读 / 对称型索引 / 单形归属表 ---------------- */
+  let guideOpen = false;
+  let guideBuilt = false;
+
+  function classMembers(sch) {
+    return DATA.filter(d => d.point === sch);
+  }
+
+  function buildClassIndex() {
+    let html = '';
+    ['三斜晶系', '单斜晶系', '斜方晶系', '三方晶系', '四方晶系', '六方晶系', '等轴晶系'].forEach(sys => {
+      const list = CLASSES.filter(c => c.sys === sys);
+      if (!list.length) return;
+      html += '<div class="cc-sec"><div class="cc-sec-h">' + sys +
+        '<em>' + list.length + ' 个对称型</em></div><div class="class-grid">';
+      list.forEach(c => {
+        const mem = classMembers(c.sch);
+        const rep = mem.filter(d => d.id <= 31)[0] || null;
+        html += '<div class="class-card' + (c.miss ? ' miss' : '') + '">';
+        html += '<div class="cc-top"><span class="cc-hm">' + c.hm +
+          '</span><span class="cc-sch">' + c.sch +
+          '</span><span class="cc-sys">' + c.sys.replace('晶系', '') + '</span></div>';
+        if (c.miss) {
+          html += '<div class="cc-rep">代表 <b>' + c.rep + '</b> · 本图鉴未收录</div>';
+          html += '<div class="cc-chips"><span class="cc-empty">暂无 3D 模型</span></div>';
+        } else {
+          html += '<div class="cc-rep">代表 <b>' + (rep ? rep.name : c.rep) +
+            '</b> · 收录 ' + mem.length + ' 形</div>';
+          html += '<div class="cc-chips">';
+          mem.forEach(d => {
+            html += '<button class="cc-chip" data-id="' + d.id + '">' + d.name + '</button>';
+          });
+          html += '</div>';
+        }
+        html += '</div>';
+      });
+      html += '</div></div>';
+    });
+    classGrid.innerHTML = html;
+  }
+
+  function buildFormTable() {
+    const order = displayOrder.length ? displayOrder : DATA.map(d => d.id);
+    let html = '<table class="form-table"><thead><tr>' +
+      '<th>编号</th><th>单形</th><th>晶系</th><th>晶类（国际 · LPC）</th><th>形体本征对称</th><th>角色</th>' +
+      '</tr></thead><tbody>';
+    order.forEach(id => {
+      const it = DATA.find(d => d.id === id);
+      if (!it) return;
+      const cls = it.id === 2 ? '—（不指定）' : (it.intl + ' · ' + it.point);
+      const eig = (SYM[it.id] && SYM[it.id].txt) || '—';
+      const role = it.id <= 31
+        ? '<span class="ft-role rep">代表</span>'
+        : '<span class="ft-role">常用</span>';
+      html += '<tr data-id="' + it.id + '">' +
+        '<td class="ft-no">' + pad(it.id) + '</td>' +
+        '<td class="ft-name">' + it.name + '</td>' +
+        '<td>' + it.sys + '</td>' +
+        '<td>' + cls + '</td>' +
+        '<td>' + eig + '</td>' +
+        '<td>' + role + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    formTableWrap.innerHTML = html;
+  }
+
+  /* 教材表 6-6 的 47 种几何单形 → 本图鉴 id
+     教材把“轴双面”“反映双面”合称一种“双面”，本图鉴拆为两个模型；
+     教材的“四方四面体”（S₄/4̄ 类代表）本图鉴尚未建模，ids 留空。 */
+  const TB_GROUPS = [
+    { key: '面',   label: '面类' },
+    { key: '柱',   label: '柱类' },
+    { key: '锥',   label: '单锥类' },
+    { key: '双锥', label: '双锥类' },
+    { key: '面体', label: '面体类与偏方面体' },
+    { key: '等轴', label: '等轴晶系' }
+  ];
+  const TEXTBOOK_FORMS = [
+    { name: '单面',             grp: '面',   ids: [1] },
+    { name: '平行双面',         grp: '面',   ids: [2] },
+    { name: '双面',             grp: '面',   ids: [3, 4] },
+    { name: '斜方柱',           grp: '柱',   ids: [5] },
+    { name: '三方柱',           grp: '柱',   ids: [32] },
+    { name: '复三方柱',         grp: '柱',   ids: [33] },
+    { name: '四方柱',           grp: '柱',   ids: [34] },
+    { name: '复四方柱',         grp: '柱',   ids: [35] },
+    { name: '六方柱',           grp: '柱',   ids: [36] },
+    { name: '复六方柱',         grp: '柱',   ids: [37] },
+    { name: '斜方单锥',         grp: '锥',   ids: [7] },
+    { name: '三方单锥',         grp: '锥',   ids: [9] },
+    { name: '复三方单锥',       grp: '锥',   ids: [12] },
+    { name: '四方单锥',         grp: '锥',   ids: [14] },
+    { name: '复四方单锥',       grp: '锥',   ids: [17] },
+    { name: '六方单锥',         grp: '锥',   ids: [20] },
+    { name: '复六方单锥',       grp: '锥',   ids: [24] },
+    { name: '斜方双锥',         grp: '双锥', ids: [8] },
+    { name: '三方双锥',         grp: '双锥', ids: [21] },
+    { name: '复三方双锥',       grp: '双锥', ids: [25] },
+    { name: '四方双锥',         grp: '双锥', ids: [15] },
+    { name: '复四方双锥',       grp: '双锥', ids: [19] },
+    { name: '六方双锥',         grp: '双锥', ids: [22] },
+    { name: '复六方双锥',       grp: '双锥', ids: [26] },
+    { name: '斜方四面体',       grp: '面体', ids: [6] },
+    { name: '四方四面体',       grp: '面体', ids: [] },
+    { name: '菱面体',           grp: '面体', ids: [10] },
+    { name: '三方偏方面体',     grp: '面体', ids: [11] },
+    { name: '复三方偏三角面体', grp: '面体', ids: [13] },
+    { name: '四方偏方面体',     grp: '面体', ids: [16] },
+    { name: '复四方偏三角面体', grp: '面体', ids: [18] },
+    { name: '六方偏方面体',     grp: '面体', ids: [23] },
+    { name: '四面体',           grp: '等轴', ids: [40] },
+    { name: '三角三四面体',     grp: '等轴', ids: [45] },
+    { name: '四角三四面体',     grp: '等轴', ids: [46] },
+    { name: '五角三四面体',     grp: '等轴', ids: [27] },
+    { name: '六四面体',         grp: '等轴', ids: [30] },
+    { name: '八面体',           grp: '等轴', ids: [39] },
+    { name: '三角三八面体',     grp: '等轴', ids: [43] },
+    { name: '四角三八面体',     grp: '等轴', ids: [44] },
+    { name: '五角三八面体',     grp: '等轴', ids: [29] },
+    { name: '六八面体',         grp: '等轴', ids: [31] },
+    { name: '立方体',           grp: '等轴', ids: [38] },
+    { name: '菱形十二面体',     grp: '等轴', ids: [41] },
+    { name: '五角十二面体',     grp: '等轴', ids: [42] },
+    { name: '偏方复十二面体',   grp: '等轴', ids: [28] },
+    { name: '四六面体',         grp: '等轴', ids: [47] }
+  ];
+
+  function buildCompareTable() {
+    let html = '<table class="form-table cmp-table"><thead><tr>' +
+      '<th>教材单形（表 6-6）</th><th>本图鉴对应</th><th>状态</th>' +
+      '</tr></thead><tbody>';
+    TB_GROUPS.forEach(g => {
+      const list = TEXTBOOK_FORMS.filter(f => f.grp === g.key)
+        .sort((a, b) => (dispNo[a.ids[0]] || 999) - (dispNo[b.ids[0]] || 999));
+      if (!list.length) return;
+      html += '<tr class="cmp-group"><td colspan="3">' + g.label +
+        '<em>' + list.length + ' 种</em></td></tr>';
+      list.forEach(f => {
+        const st = !f.ids.length ? '未收录' : (f.ids.length > 1 ? '拆为两个' : '已收录');
+        const stCls = !f.ids.length ? 'miss' : (f.ids.length > 1 ? 'split' : 'ok');
+        let cell;
+        if (!f.ids.length) {
+          cell = '<span class="cmp-none">未建 3D 模型</span>';
+        } else {
+          cell = '<span class="cmp-cell">' + f.ids.map(id => {
+            const it = DATA.find(d => d.id === id);
+            return '<button class="cmp-chip" data-id="' + id + '">' +
+              pad(id) + ' ' + (it ? it.name : '') + '</button>';
+          }).join('') + '</span>';
+        }
+        html += '<tr><td class="ft-name">' + f.name + '</td>' +
+          '<td class="cmp-chips">' + cell + '</td>' +
+          '<td><span class="cmp-st ' + stCls + '">' + st + '</span></td></tr>';
+      });
+    });
+    html += '</tbody></table>';
+    compareWrap.innerHTML = html;
+  }
+
+  function ensureGuide() {
+    if (guideBuilt) return;
+    guideBuilt = true;
+    buildClassIndex();
+    buildFormTable();
+    buildCompareTable();
+  }
+
+  function setGuideTab(tab) {
+    if (!tab) return;
+    guideTabs.querySelectorAll('button').forEach(b => {
+      b.classList.toggle('on', b.dataset.tab === tab);
+    });
+    paneIntro.classList.toggle('on', tab === 'intro');
+    paneClasses.classList.toggle('on', tab === 'classes');
+    paneForms.classList.toggle('on', tab === 'forms');
+    paneCompare.classList.toggle('on', tab === 'compare');
+    guideBody.scrollTop = 0;
+  }
+
+  function openGuide(tab) {
+    ensureGuide();
+    if (tab) setGuideTab(tab);
+    guideLayer.classList.add('open');
+    guideLayer.setAttribute('aria-hidden', 'false');
+    guideOpen = true;
+  }
+  function closeGuide() {
+    guideLayer.classList.remove('open');
+    guideLayer.setAttribute('aria-hidden', 'true');
+    guideOpen = false;
+  }
+
   /* ---------------- 选择 ---------------- */
   function select(id, opts) {
     const it = DATA.find(d => String(d.id) === String(id));
@@ -3560,7 +3986,6 @@ if (typeof module !== 'undefined') {
     if (current && String(current.id) === String(it.id) && !(opts && opts.force)) return;
     current = it;
     mirror = false;
-    pinVariant = it.id === 2 ? '-1' : null;
     buildCurrent();
     updateInfo();
     setActive(it.id);
@@ -3648,18 +4073,38 @@ if (typeof module !== 'undefined') {
     const b = e.target.closest('button[data-m]');
     if (b) setMirror(b.dataset.m === '1');
   });
-  varCtrl.addEventListener('click', e => {
-    const b = e.target.closest('button[data-v]');
-    if (!b || !current || current.id !== 2) return;
-    pinVariant = b.dataset.v;
-    rebuildSym();
-    updateInfo();
-    if (stereoOpen) renderStereo();
-  });
 
   listEl.addEventListener('click', e => {
     const item = e.target.closest('.item');
     if (item) select(item.dataset.id);
+  });
+
+  btnGuide.addEventListener('click', () => {
+    guideOpen ? closeGuide() : openGuide('intro');
+  });
+  guideClose.addEventListener('click', closeGuide);
+  guideMask.addEventListener('click', closeGuide);
+  guideTabs.addEventListener('click', e => {
+    const b = e.target.closest('button[data-tab]');
+    if (b) setGuideTab(b.dataset.tab);
+  });
+  classGrid.addEventListener('click', e => {
+    const b = e.target.closest('.cc-chip');
+    if (!b) return;
+    closeGuide();
+    select(b.dataset.id, { force: true });
+  });
+  formTableWrap.addEventListener('click', e => {
+    const tr = e.target.closest('tr[data-id]');
+    if (!tr) return;
+    closeGuide();
+    select(tr.dataset.id, { force: true });
+  });
+  compareWrap.addEventListener('click', e => {
+    const b = e.target.closest('.cmp-chip[data-id]');
+    if (!b) return;
+    closeGuide();
+    select(b.dataset.id, { force: true });
   });
 
   function openMenu() { sidebar.classList.add('open'); scrim.classList.add('on'); }
@@ -3670,6 +4115,7 @@ if (typeof module !== 'undefined') {
   scrim.addEventListener('click', closeMenu);
 
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && guideOpen) { closeGuide(); return; }
     if (e.key === 'Escape' && stereoOpen) { closeStereo(); return; }
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;

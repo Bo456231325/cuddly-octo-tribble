@@ -1,4 +1,4 @@
-const CACHE = 'crystal-forms-v3';
+const CACHE = 'crystal-forms-v5';
 const CORE = [
   './',
   './index.html',
