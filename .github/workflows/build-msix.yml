@@ -1,0 +1,41 @@
+name: Build MSIX
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'privacy.html'
+      - 'icons/**'
+      - 'windows/**'
+      - '.github/workflows/build-msix.yml'
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build and sign MSIX
+        shell: powershell
+        run: |
+          Set-ExecutionPolicy Bypass -Scope Process -Force
+          .\windows\build-msix.ps1 -SelfSign
+
+      - name: Upload MSIX
+        uses: actions/upload-artifact@v4
+        with:
+          name: CrystalAtlas-MSIX
+          path: |
+            windows/out/*.msix
+            windows/out/*.cer
+          if-no-files-found: error
+
