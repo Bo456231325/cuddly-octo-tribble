@@ -30,12 +30,50 @@ jobs:
           Set-ExecutionPolicy Bypass -Scope Process -Force
           .\windows\build-msix.ps1 -SelfSign
 
-      - name: Upload MSIX
+      - name: Create and sign MSIX bundle
+        shell: powershell
+        run: |
+          $out = Join-Path $PWD 'windows\out'
+          $msix = Get-ChildItem (Join-Path $out 'CrystalAtlas_*_x64.msix') |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if (-not $msix) { throw 'MSIX not found' }
+
+          $bundleDir = Join-Path $out 'bundle'
+          if (Test-Path $bundleDir) { Remove-Item $bundleDir -Recurse -Force }
+          New-Item -ItemType Directory -Force -Path $bundleDir | Out-Null
+          Copy-Item $msix.FullName $bundleDir -Force
+
+          $kits = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
+          $makeappx = Get-ChildItem $kits -Recurse -File -Filter makeappx.exe -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -match '\\x64\\makeappx\.exe$' } |
+            Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $makeappx) { throw 'makeappx.exe not found' }
+
+          $bundle = Join-Path $out ([IO.Path]::GetFileNameWithoutExtension($msix.Name) + '.msixbundle')
+          & $makeappx bundle /d $bundleDir /p $bundle /o
+          if ($LASTEXITCODE -ne 0) { throw "makeappx bundle failed: $LASTEXITCODE" }
+
+          $signtool = Get-ChildItem $kits -Recurse -File -Filter signtool.exe -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -match '\\x64\\signtool\.exe$' } |
+            Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
+          $cert = Get-ChildItem Cert:\CurrentUser\My |
+            Where-Object { $_.Subject -eq 'CN=2F063006-41D8-4813-8F90-78BD97F62E98' -and $_.HasPrivateKey } |
+            Sort-Object NotAfter -Descending | Select-Object -First 1
+          if (-not $signtool -or -not $cert) { throw 'signtool or certificate not found' }
+
+          & $signtool sign /fd SHA256 /sha1 $cert.Thumbprint $bundle
+          if ($LASTEXITCODE -ne 0) { throw "signtool failed: $LASTEXITCODE" }
+
+          Write-Host "BUNDLE: $bundle"
+          Write-Host ("SIZE: " + (Get-Item $bundle).Length)
+          Write-Host ("SHA256: " + (Get-FileHash $bundle -Algorithm SHA256).Hash)
+
+      - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
           name: CrystalAtlas-MSIX
           path: |
+            windows/out/*.msixbundle
             windows/out/*.msix
             windows/out/*.cer
           if-no-files-found: error
-
